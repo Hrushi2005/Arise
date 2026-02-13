@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team - ARISE Robotics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background: radial-gradient(circle at top left, #0f2027, #203a43, #1c1c2b);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:30px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:80px;
+    z-index:10;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    letter-spacing:2px;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00f7ff;
+}
+
+/* LOGO */
+.logo{
+    position:fixed;
+    top:20px;
+    right:40px;
+    z-index:11;
+}
+
+.logo img{
+    height:220px;
+}
+
+/* TITLE */
+.header{
+    text-align:center;
+    padding-top:150px;
+}
+
+.header h1{
+    font-size:60px;
+    letter-spacing:5px;
+}
+
+.header p{
+    margin-top:20px;
+    font-size:18px;
+    opacity:0.8;
+}
+
+/* TEAM GRID */
+.team-container{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    padding:100px 10%;
+    flex-wrap:wrap;
+}
+
+/* CARD DESIGN */
+.card{
+    width:300px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    text-align:center;
+    position:relative;
+    transition:0.4s;
+    animation:float 6s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float{
+    0%,100%{ transform:translateY(0px); }
+    50%{ transform:translateY(-20px); }
+}
+
+/* Glow on hover */
+.card:hover{
+    transform:translateY(-25px) scale(1.05);
+    box-shadow:0 0 30px rgba(0,255,255,0.5);
+}
+
+/* IMAGE */
+.card img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #00f7ff;
+    margin-bottom:20px;
+}
+
+/* NAME */
+.card h2{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+/* ROLE */
+.role{
+    font-size:14px;
+    color:#00f7ff;
+    margin-bottom:15px;
+    letter-spacing:1px;
+}
+
+/* DESCRIPTION */
+.card p{
+    font-size:14px;
+    opacity:0.8;
+    margin-bottom:20px;
+}
+
+/* BUTTONS */
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.buttons a{
+    text-decoration:none;
+    padding:8px 15px;
+    border-radius:20px;
+    font-size:12px;
+    background:#00f7ff;
+    color:black;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.buttons a:hover{
+    background:white;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="team.html">TEAM</a>
+    <a href="#">JOIN US</a>
+    <a href="#">CONTACT</a>
+</nav>
+
+<div class="logo">
+    <img src="logo.png" alt="ARISE Logo">
+</div>
+
+<div class="header">
+    <h1>OUR TEAM</h1>
+    <p>The Minds Driving Innovation at ARISE Robotics</p>
+</div>
+
+<div class="team-container">
+
+    <!-- Founder -->
+    <div class="card">
+        <img src="IMG-20250924-WA0075.jpg.jpeg">
+        <h2>Vishwanath Aditya</h2>
+        <div class="role">Founder & CEO</div>
+        <p>
+            Leads the vision, strategy, and expansion of ARISE Robotics,
+            driving innovation in AI & school-level robotics education.
+        </p>
+        <div class="buttons">
+            <a href="https://www.linkedin.com/in/vishwanath-aditya-958096394">LinkedIn</a>
+            <a href="#">Profile</a>
+        </div>
+    </div>
+    
+
+    <!-- Co-Founder -->
+    <div class="card">
+        <img src="profile.png">
+        <h2>Hrushi Venkata Trinadh Yalamarthi</h2>
+        <div class="role">Founder & CTO</div>
+        <p>
+            Heads technology development, robotics architecture,
+            embedded systems design, and AI platform integration.
+        </p>
+        <div class="buttons">
+            <a href="https://www.linkedin.com/in/hrushi-venkata-trinadh-9a6680289">LinkedIn</a>
+            <a href="#">Profile</a>
+        </div>
+    </div>
+    
+
+    <!-- Manager -->
+    <div class="card">
+        <img src="gowtham.png">
+        <h2>Tummala Gowtham</h2>
+        <div class="role">Program Manager</div>
+        <p>
+            Coordinates school robotics sessions, trainer management,
+            and student engagement initiatives.
+        </p>
+        <div class="buttons">
+            <a href="#">LinkedIn</a>
+            <a href="#">Profile</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
