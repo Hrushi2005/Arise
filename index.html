@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARISE Robotics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at top left, #0f2027, #203a43, #1c1c2b);
+    color:white;
+}
+
+/* Animated Glow Background */
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+        radial-gradient(circle at 30% 30%, rgba(0,255,255,0.12), transparent 40%),
+        radial-gradient(circle at 70% 70%, rgba(255,0,150,0.08), transparent 40%);
+    animation: moveBg 20s linear infinite alternate;
+    z-index:0;
+}
+
+@keyframes moveBg{
+    from{transform:translate(0,0);}
+    to{transform:translate(-10%,-10%);}
+}
+
+/* NAVBAR */
+nav{
+    position:absolute;
+    top:30px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:80px;
+    z-index:5;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    letter-spacing:2px;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00f7ff;
+}
+
+/* LOGO */
+.logo{
+    position:absolute;
+    top:-30px;
+    right:40px;
+    z-index:6;
+}
+
+.logo img{
+    height:280px;
+}
+
+/* HERO TEXT */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:75px;
+    letter-spacing:6px;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    opacity:0.9;
+}
+
+/* ROBOT */
+.robot{
+    position:absolute;
+    width:320px;
+    z-index:1;
+}
+
+/* Eye blink */
+.eye{
+    animation:blink 4s infinite;
+}
+
+@keyframes blink{
+    0%,95%,100%{ transform:scaleY(1); }
+    97%{ transform:scaleY(0.1); }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="#">TEAM</a>
+    <a href="#">JOIN US</a>
+    <a href="#">CONTACT</a>
+</nav>
+
+<div class="logo">
+    <img src="logo.png" alt="ARISE Logo">
+</div>
+
+<div class="hero">
+    <div>
+        <h1>ARISE ROBOTICS</h1>
+        <p>AI Powered Robotics & Future Innovation Platforms</p>
+    </div>
+</div>
+
+<!-- WALL-E Inspired SVG Robot -->
+<svg class="robot" id="robot" viewBox="0 0 300 300">
+
+    <!-- Body -->
+    <rect x="70" y="130" width="160" height="100" rx="20" fill="#f4c542"/>
+
+    <!-- Tracks -->
+    <rect x="60" y="210" width="50" height="30" rx="10" fill="#333"/>
+    <rect x="190" y="210" width="50" height="30" rx="10" fill="#333"/>
+
+    <!-- Neck -->
+    <rect x="140" y="110" width="20" height="30" fill="#777"/>
+
+    <!-- Head -->
+    <rect x="100" y="60" width="100" height="60" rx="15" fill="#444"/>
+
+    <!-- Eyes -->
+    <circle cx="125" cy="90" r="18" fill="#00f7ff"/>
+    <circle cx="175" cy="90" r="18" fill="#00f7ff"/>
+
+    <!-- Pupils -->
+    <circle id="pupil1" cx="125" cy="90" r="6" fill="#000"/>
+    <circle id="pupil2" cx="175" cy="90" r="6" fill="#000"/>
+
+</svg>
+
+<script>
+const robot = document.getElementById("robot");
+const pupil1 = document.getElementById("pupil1");
+const pupil2 = document.getElementById("pupil2");
+const navLinks = document.querySelectorAll("nav a");
+
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+
+let robotX = mouseX;
+let robotY = mouseY;
+
+let targetX = mouseX;
+let targetY = mouseY;
+
+const speed = 0.05;
+const navSafeZone = 120;
+
+// Track mouse
+document.addEventListener("mousemove", (e)=>{
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    targetX = mouseX;
+    targetY = mouseY;
+});
+
+// When hovering menu, eyes look at menu item
+navLinks.forEach(link=>{
+    link.addEventListener("mouseenter",(e)=>{
+        const rect = e.target.getBoundingClientRect();
+        targetX = rect.left + rect.width/2;
+        targetY = rect.top + rect.height/2;
+    });
+});
+
+// Smooth animation loop
+function animate(){
+
+    // Prevent robot entering navbar zone
+    let safeY = Math.max(mouseY, navSafeZone);
+
+    robotX += (mouseX - robotX) * speed;
+    robotY += (safeY - robotY) * speed;
+
+    const angle = Math.atan2(mouseY - robotY, mouseX - robotX);
+
+    robot.style.left = robotX - 160 + "px";
+    robot.style.top = robotY - 150 + "px";
+    robot.style.transform = `rotate(${angle}rad)`;
+
+    // Eye movement
+    const eyeMoveX = (targetX - robotX) * 0.02;
+    const eyeMoveY = (targetY - robotY) * 0.02;
+
+    pupil1.setAttribute("cx", 125 + eyeMoveX);
+    pupil1.setAttribute("cy", 90 + eyeMoveY);
+
+    pupil2.setAttribute("cx", 175 + eyeMoveX);
+    pupil2.setAttribute("cy", 90 + eyeMoveY);
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>

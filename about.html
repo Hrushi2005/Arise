@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - ARISE Robotics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background: radial-gradient(circle at top left, #0f2027, #203a43, #1c1c2b);
+    color:white;
+}
+
+/* Navbar */
+nav{
+    padding:25px 60px;
+    display:flex;
+    justify-content:center;
+    gap:70px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    letter-spacing:2px;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00f7ff;
+}
+
+/* Logo */
+.logo{
+    position:absolute;
+    top:-8px;
+    right:40px;
+}
+
+.logo img{
+    height:220px;
+}
+
+/* Section */
+.section{
+    padding:100px 10%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+}
+
+.section-text{
+    flex:1;
+}
+
+.section-text h1{
+    font-size:48px;
+    margin-bottom:30px;
+    color:#00f7ff;
+}
+
+.section-text p{
+    font-size:18px;
+    line-height:1.8;
+    opacity:0.9;
+}
+
+/* Highlight Box */
+.highlight{
+    margin-top:40px;
+    padding:25px;
+    border-left:4px solid #00f7ff;
+    background:rgba(255,255,255,0.05);
+    border-radius:10px;
+}
+
+/* Image Side */
+.section-img{
+    flex:1;
+    text-align:center;
+}
+
+.section-img img{
+    width:90%;
+    max-width:450px;
+    filter:drop-shadow(0 0 20px rgba(0,255,255,0.4));
+}
+
+/* Mission Section */
+.mission{
+    padding:80px 10%;
+    text-align:center;
+}
+
+.mission h2{
+    font-size:40px;
+    margin-bottom:30px;
+    color:#00f7ff;
+}
+
+.mission p{
+    font-size:18px;
+    max-width:900px;
+    margin:auto;
+    line-height:1.8;
+    opacity:0.9;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="#">TEAM</a>
+    <a href="#">JOIN US</a>
+    <a href="#">CONTACT</a>
+</nav>
+
+<div class="logo">
+    <img src="logo.png" alt="ARISE Logo">
+</div>
+
+<!-- About Section -->
+<div class="section">
+
+    <div class="section-text">
+        <h1>About ARISE</h1>
+        <p>
+            ARISE (AI & Robotics in School Education) is an innovative educational initiative 
+            focused on introducing robotics, artificial intelligence, and modern technology 
+            concepts to school students through hands-on practical learning.
+        </p>
+
+        <div class="highlight">
+            We believe that the future belongs to creators, innovators, and problem-solvers. 
+            Our mission is to bridge the gap between traditional classroom education and 
+            real-world technology skills.
+        </div>
+    </div>
+
+    <div class="section-img">
+        <!-- You can replace with robotics image -->
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png">
+    </div>
+
+</div>
+
+<!-- Mission Section -->
+<div class="mission">
+    <h2>Our Vision & Mission</h2>
+    <p>
+        Our vision is to empower young minds with technical knowledge and innovation skills 
+        at an early stage. Through structured robotics programs, coding workshops, and AI 
+        exposure, we aim to build confident students ready for future technologies.
+        <br><br>
+        ARISE works closely with schools to provide structured curriculum, project-based 
+        learning, and interactive sessions that make technology education engaging and impactful.
+    </p>
+</div>
+
+</body>
+</html>
