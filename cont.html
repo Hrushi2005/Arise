@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - ARISE Robotics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background: radial-gradient(circle at top left, #0f2027, #203a43, #1c1c2b);
+    color:white;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:30px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:80px;
+    z-index:10;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    letter-spacing:2px;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00f7ff;
+}
+
+/* LOGO */
+.logo{
+    position:fixed;
+    top:20px;
+    right:40px;
+    z-index:11;
+}
+
+.logo img{
+    height:110px;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding-top:150px;
+}
+
+.header h1{
+    font-size:60px;
+    letter-spacing:5px;
+}
+
+.header p{
+    margin-top:20px;
+    opacity:0.8;
+}
+
+/* CONTACT SECTION */
+.contact-container{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    padding:80px 10%;
+    flex-wrap:wrap;
+}
+
+/* INFO CARD */
+.info-card{
+    flex:1;
+    min-width:300px;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+}
+
+.info-card h2{
+    margin-bottom:30px;
+    color:#00f7ff;
+}
+
+.info-card p{
+    margin-bottom:20px;
+    opacity:0.9;
+}
+
+/* FORM CARD */
+.form-card{
+    flex:1;
+    min-width:300px;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+}
+
+.form-card h2{
+    margin-bottom:30px;
+    color:#00f7ff;
+}
+
+input, textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:20px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-family:'Poppins', sans-serif;
+}
+
+input:focus, textarea:focus{
+    outline:2px solid #00f7ff;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:25px;
+    background:#00f7ff;
+    color:black;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:white;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="team.html">TEAM</a>
+    <a href="#">JOIN US</a>
+    <a href="cont.html">CONTACT</a>
+</nav>
+
+<div class="logo">
+    <img src="logo.png" alt="ARISE Logo">
+</div>
+
+<div class="header">
+    <h1>CONTACT US</h1>
+    <p>Let’s Collaborate & Build Future Innovation Together</p>
+</div>
+
+<div class="contact-container">
+
+    <!-- Contact Info -->
+    <div class="info-card">
+        <h2>Get In Touch</h2>
+        <p><strong>Email:</strong> ariseteam56@gmail.com</p>
+        <p><strong>Phone:</strong> +91 8074683098</p>
+        <p><strong>Location:</strong> India</p>
+        <p>
+            For school collaborations, robotics programs, training sessions,
+            and partnership opportunities, feel free to reach out.
+        </p>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="form-card">
+        <h2>Send Message</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
+
